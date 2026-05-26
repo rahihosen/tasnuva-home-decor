@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tasnuva Home Decor — Elegant Vases, Candles & Showpieces</title>
+  <meta name="description" content="Tasnuva Home Decor offers premium decorative vases, candles and showpieces to make your home beautiful. Order via Facebook or our website." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            maroon: { 50:'#fdf2f2', 100:'#fbe5e5', 500:'#8B1A1A', 600:'#6F1212', 700:'#560B0B', 800:'#3D0606' },
+            forest: { 500:'#1B4332', 600:'#0F3023', 700:'#0A2419' },
+            gold:   { 300:'#F5D77A', 400:'#E8C25F', 500:'#D4A437', 600:'#B68725' },
+            cream:  '#FAF6EE'
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'serif'],
+            body: ['Poppins', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Poppins', sans-serif; background-color: #FAF6EE; color: #2b2b2b; }
+    .font-display { font-family: 'Playfair Display', serif; }
+    .hero-pattern {
+      background-color: #560B0B;
+      background-image:
+        radial-gradient(circle at 20% 30%, rgba(212,164,55,0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(15,48,35,0.5) 0%, transparent 50%),
+        linear-gradient(135deg, #560B0B 0%, #3D0606 100%);
+    }
+    .gold-divider {
+      width: 60px; height: 3px; background: linear-gradient(90deg,#D4A437,#F5D77A,#D4A437); margin: 12px auto;
+    }
+    .card-hover { transition: transform .35s ease, box-shadow .35s ease; }
+    .card-hover:hover { transform: translateY(-6px); box-shadow: 0 20px 40px -10px rgba(86,11,11,.25); }
+    .btn-gold {
+      background: linear-gradient(135deg,#D4A437,#B68725);
+      color:#3D0606; font-weight:600;
+      transition: all .25s ease;
+    }
+    .btn-gold:hover { background: linear-gradient(135deg,#F5D77A,#D4A437); transform: translateY(-2px); box-shadow:0 10px 20px -5px rgba(212,164,55,.5); }
+    .mobile-menu { display:none; }
+    .mobile-menu.active { display:block; }
+    /* Decorative pattern divider */
+    .pattern-bg {
+      background-image: radial-gradient(circle, rgba(212,164,55,0.08) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- ======= NAVBAR ======= -->
+  <header class="bg-maroon-700 text-cream sticky top-0 z-50 shadow-lg">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
+      <a href="#home" class="flex items-center gap-2">
+        <svg width="42" height="42" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="Tasnuva Home Decor logo">
+          <defs>
+            <linearGradient id="lg" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0%" stop-color="#F5D77A"/>
+              <stop offset="100%" stop-color="#B68725"/>
+            </linearGradient>
+          </defs>
+          <circle cx="32" cy="32" r="30" fill="#560B0B" stroke="url(#lg)" stroke-width="2"/>
+          <!-- Vase icon -->
+          <path d="M24 16 L40 16 L40 22 Q40 26 36 28 Q42 34 42 42 Q42 50 32 50 Q22 50 22 42 Q22 34 28 28 Q24 26 24 22 Z" fill="url(#lg)"/>
+          <circle cx="32" cy="10" r="2" fill="#F5D77A"/>
+        </svg>
+        <div class="leading-tight">
+          <div class="font-display text-lg sm:text-xl font-bold tracking-wide">Tasnuva</div>
+          <div class="text-[10px] sm:text-xs tracking-[0.25em] text-gold-400 uppercase">Home Decor</div>
+        </div>
+      </a>
+
+      <ul class="hidden md:flex items-center gap-8 text-sm font-medium">
+        <li><a href="#home" class="hover:text-gold-400 transition">Home</a></li>
+        <li><a href="#products" class="hover:text-gold-400 transition">Products</a></li>
+        <li><a href="#about" class="hover:text-gold-400 transition">About</a></li>
+        <li><a href="#why" class="hover:text-gold-400 transition">Why Us</a></li>
+        <li><a href="#contact" class="hover:text-gold-400 transition">Contact</a></li>
+      </ul>
+
+      <a href="#products" class="hidden md:inline-block btn-gold px-5 py-2 rounded-full text-sm">Shop Now</a>
+
+      <button id="burger" class="md:hidden p-2" aria-label="Open menu">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </nav>
+    <div id="mobileMenu" class="mobile-menu md:hidden bg-maroon-800 border-t border-maroon-600">
+      <ul class="px-4 py-3 space-y-2 text-sm">
+        <li><a href="#home" class="block py-2 hover:text-gold-400">Home</a></li>
+        <li><a href="#products" class="block py-2 hover:text-gold-400">Products</a></li>
+        <li><a href="#about" class="block py-2 hover:text-gold-400">About</a></li>
+        <li><a href="#why" class="block py-2 hover:text-gold-400">Why Us</a></li>
+        <li><a href="#contact" class="block py-2 hover:text-gold-400">Contact</a></li>
+        <li><a href="#products" class="block btn-gold text-center py-2 rounded-full mt-2">Shop Now</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- ======= HERO ======= -->
+  <section id="home" class="hero-pattern text-cream relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-20 sm:py-28 md:py-36 text-center relative z-10">
+      <p class="text-gold-400 tracking-[0.3em] text-xs sm:text-sm uppercase mb-3">✦ Elegance for Every Home ✦</p>
+      <h1 class="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-tight">
+        Beautiful Vases, Candles<br/>
+        <span class="text-gold-400">& Showpieces</span>
+      </h1>
+      <div class="gold-divider"></div>
+      <p class="max-w-2xl mx-auto text-sm sm:text-base md:text-lg text-cream/90 mt-4 mb-8 leading-relaxed">
+        Handpicked decorative pieces to bring warmth, charm and a festive touch to every corner of your home.
+        Cash on Delivery available across Bangladesh.
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+        <a href="#products" class="btn-gold px-8 py-3 rounded-full text-sm sm:text-base w-full sm:w-auto">Shop Collection</a>
+        <a href="#contact" class="border-2 border-gold-400 text-gold-400 hover:bg-gold-400 hover:text-maroon-800 transition px-8 py-3 rounded-full text-sm sm:text-base w-full sm:w-auto font-medium">Contact Us</a>
+      </div>
+      <div class="grid grid-cols-3 gap-2 sm:gap-6 max-w-2xl mx-auto mt-12 text-center">
+        <div>
+          <div class="font-display text-2xl sm:text-3xl text-gold-400 font-bold">500+</div>
+          <div class="text-[10px] sm:text-xs uppercase tracking-wider">Happy Customers</div>
+        </div>
+        <div>
+          <div class="font-display text-2xl sm:text-3xl text-gold-400 font-bold">50+</div>
+          <div class="text-[10px] sm:text-xs uppercase tracking-wider">Unique Designs</div>
+        </div>
+        <div>
+          <div class="font-display text-2xl sm:text-3xl text-gold-400 font-bold">100%</div>
+          <div class="text-[10px] sm:text-xs uppercase tracking-wider">Quality Promise</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= CATEGORY STRIP ======= -->
+  <section class="bg-forest-700 py-6 text-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-3 gap-4 text-center">
+      <div>
+        <div class="text-2xl sm:text-3xl mb-1">🏺</div>
+        <div class="text-xs sm:text-sm font-medium">Decorative Vases</div>
+      </div>
+      <div>
+        <div class="text-2xl sm:text-3xl mb-1">🕯️</div>
+        <div class="text-xs sm:text-sm font-medium">Scented Candles</div>
+      </div>
+      <div>
+        <div class="text-2xl sm:text-3xl mb-1">🗿</div>
+        <div class="text-xs sm:text-sm font-medium">Showpieces</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= FEATURED PRODUCTS ======= -->
+  <section id="products" class="py-16 sm:py-20 bg-cream pattern-bg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-10">
+        <p class="text-maroon-700 tracking-[0.3em] text-xs uppercase">Our Collection</p>
+        <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-forest-700 mt-2">Featured Products</h2>
+        <div class="gold-divider"></div>
+        <p class="text-gray-600 max-w-xl mx-auto mt-3 text-sm sm:text-base">Curated decor that blends tradition with modern elegance.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+
+        <!-- Product 1: Vase -->
+        <a href="product.html" class="card-hover bg-white rounded-2xl overflow-hidden shadow-md block">
+          <div class="relative overflow-hidden h-64 bg-cream">
+            <img src="https://placehold.co/600x600/560B0B/F5D77A/png?text=Royal+Ceramic+Vase" alt="Royal Ceramic Vase" class="w-full h-full object-cover"/>
+            <span class="absolute top-3 left-3 bg-maroon-700 text-cream text-xs px-3 py-1 rounded-full">Bestseller</span>
+          </div>
+          <div class="p-5">
+            <h3 class="font-display text-xl font-bold text-forest-700">Royal Ceramic Vase</h3>
+            <p class="text-gray-500 text-sm mt-1">Hand-painted • 30 cm height</p>
+            <div class="flex items-center justify-between mt-4">
+              <span class="text-maroon-700 font-bold text-lg">৳ 1,250</span>
+              <span class="btn-gold px-4 py-2 rounded-full text-xs">View Details</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Product 2: Candle -->
+        <a href="product.html" class="card-hover bg-white rounded-2xl overflow-hidden shadow-md block">
+          <div class="relative overflow-hidden h-64 bg-cream">
+            <img src="https://placehold.co/600x600/1B4332/F5D77A/png?text=Scented+Candle+Set" alt="Scented Soy Candle Set" class="w-full h-full object-cover"/>
+            <span class="absolute top-3 left-3 bg-forest-600 text-cream text-xs px-3 py-1 rounded-full">New</span>
+          </div>
+          <div class="p-5">
+            <h3 class="font-display text-xl font-bold text-forest-700">Scented Candle Set</h3>
+            <p class="text-gray-500 text-sm mt-1">Set of 3 • Vanilla, Rose, Sandalwood</p>
+            <div class="flex items-center justify-between mt-4">
+              <span class="text-maroon-700 font-bold text-lg">৳ 850</span>
+              <span class="btn-gold px-4 py-2 rounded-full text-xs">View Details</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Product 3: Showpiece -->
+        <a href="product.html" class="card-hover bg-white rounded-2xl overflow-hidden shadow-md block">
+          <div class="relative overflow-hidden h-64 bg-cream">
+            <img src="https://placehold.co/600x600/B68725/3D0606/png?text=Brass+Buddha" alt="Brass Lord Buddha Showpiece" class="w-full h-full object-cover"/>
+            <span class="absolute top-3 left-3 bg-gold-500 text-maroon-800 text-xs px-3 py-1 rounded-full font-semibold">Premium</span>
+          </div>
+          <div class="p-5">
+            <h3 class="font-display text-xl font-bold text-forest-700">Brass Buddha Showpiece</h3>
+            <p class="text-gray-500 text-sm mt-1">Antique finish • Hand-polished</p>
+            <div class="flex items-center justify-between mt-4">
+              <span class="text-maroon-700 font-bold text-lg">৳ 2,200</span>
+              <span class="btn-gold px-4 py-2 rounded-full text-xs">View Details</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Product 4: Glass Vase -->
+        <a href="product.html" class="card-hover bg-white rounded-2xl overflow-hidden shadow-md block">
+          <div class="relative overflow-hidden h-64 bg-cream">
+            <img src="https://placehold.co/600x600/6F1212/F5D77A/png?text=Glass+Flower+Vase" alt="Glass Flower Vase" class="w-full h-full object-cover"/>
+          </div>
+          <div class="p-5">
+            <h3 class="font-display text-xl font-bold text-forest-700">Glass Flower Vase</h3>
+            <p class="text-gray-500 text-sm mt-1">Crystal clear • Tall design</p>
+            <div class="flex items-center justify-between mt-4">
+              <span class="text-maroon-700 font-bold text-lg">৳ 950</span>
+              <span class="btn-gold px-4 py-2 rounded-full text-xs">View Details</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Product 5: Pillar Candles -->
+        <a href="product.html" class="card-hover bg-white rounded-2xl overflow-hidden shadow-md block">
+          <div class="relative overflow-hidden h-64 bg-cream">
+            <img src="https://placehold.co/600x600/0F3023/D4A437/png?text=Pillar+Candle+Trio" alt="Pillar Candle Trio" class="w-full h-full object-cover"/>
+          </div>
+          <div class="p-5">
+            <h3 class="font-display text-xl font-bold text-forest-700">Pillar Candle Trio</h3>
+            <p class="text-gray-500 text-sm mt-1">3 sizes • Long burning time</p>
+            <div class="flex items-center justify-between mt-4">
+              <span class="text-maroon-700 font-bold text-lg">৳ 650</span>
+              <span class="btn-gold px-4 py-2 rounded-full text-xs">View Details</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- Product 6: Antique Horse -->
+        <a href="product.html" class="card-hover bg-white rounded-2xl overflow-hidden shadow-md block">
+          <div class="relative overflow-hidden h-64 bg-cream">
+            <img src="https://placehold.co/600x600/3D0606/E8C25F/png?text=Antique+Horse" alt="Antique Horse Showpiece" class="w-full h-full object-cover"/>
+            <span class="absolute top-3 left-3 bg-maroon-700 text-cream text-xs px-3 py-1 rounded-full">10% OFF</span>
+          </div>
+          <div class="p-5">
+            <h3 class="font-display text-xl font-bold text-forest-700">Antique Horse Showpiece</h3>
+            <p class="text-gray-500 text-sm mt-1">Resin material • Vintage style</p>
+            <div class="flex items-center justify-between mt-4">
+              <span class="text-maroon-700 font-bold text-lg">৳ 1,850</span>
+              <span class="btn-gold px-4 py-2 rounded-full text-xs">View Details</span>
+            </div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= ABOUT ======= -->
+  <section id="about" class="py-16 sm:py-20 bg-forest-700 text-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-10 items-center">
+      <div class="order-2 md:order-1">
+        <p class="text-gold-400 tracking-[0.3em] text-xs uppercase">About Us</p>
+        <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold mt-2">A Touch of Elegance in Every Home</h2>
+        <div class="w-20 h-1 bg-gold-500 my-4"></div>
+        <p class="text-cream/90 leading-relaxed mb-4">
+          <span class="font-semibold text-gold-400">Tasnuva Home Decor</span> was born from a simple love —
+          to help every family decorate their home beautifully without spending a fortune.
+        </p>
+        <p class="text-cream/80 leading-relaxed mb-6">
+          We carefully select each vase, candle and showpiece so it brings warmth, style and a festive glow to your space.
+          From traditional brass figurines to modern ceramic vases, every item is checked for quality before reaching your door.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <span class="bg-maroon-700 px-4 py-2 rounded-full text-sm">✓ Cash on Delivery</span>
+          <span class="bg-maroon-700 px-4 py-2 rounded-full text-sm">✓ Fast Shipping</span>
+          <span class="bg-maroon-700 px-4 py-2 rounded-full text-sm">✓ Quality Guarantee</span>
+        </div>
+      </div>
+      <div class="order-1 md:order-2 relative">
+        <img src="https://placehold.co/800x600/560B0B/F5D77A/png?text=Tasnuva+Home+Decor" alt="Tasnuva Home Decor showcase" class="rounded-2xl shadow-2xl border-4 border-gold-500 w-full"/>
+        <div class="absolute -bottom-4 -right-4 sm:-bottom-6 sm:-right-6 bg-gold-500 text-maroon-800 px-5 py-3 rounded-xl shadow-xl font-display font-bold text-sm sm:text-base">
+          Since 2023
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= WHY US ======= -->
+  <section id="why" class="py-16 sm:py-20 bg-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="text-center mb-12">
+        <p class="text-maroon-700 tracking-[0.3em] text-xs uppercase">Why Choose Us</p>
+        <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-forest-700 mt-2">The Tasnuva Promise</h2>
+        <div class="gold-divider"></div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <div class="bg-white p-6 rounded-2xl text-center shadow-md card-hover">
+          <div class="w-14 h-14 mx-auto bg-maroon-700 text-gold-400 rounded-full flex items-center justify-center mb-4">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+          </div>
+          <h3 class="font-display font-bold text-lg text-forest-700">Quality Checked</h3>
+          <p class="text-gray-600 text-sm mt-2">Every product is inspected before dispatch.</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl text-center shadow-md card-hover">
+          <div class="w-14 h-14 mx-auto bg-maroon-700 text-gold-400 rounded-full flex items-center justify-center mb-4">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h13l-3-3m3 3l-3 3"/><path d="M16 6h4v12h-4"/></svg>
+          </div>
+          <h3 class="font-display font-bold text-lg text-forest-700">Fast Delivery</h3>
+          <p class="text-gray-600 text-sm mt-2">Inside Dhaka: 1-2 days. Outside: 3-5 days.</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl text-center shadow-md card-hover">
+          <div class="w-14 h-14 mx-auto bg-maroon-700 text-gold-400 rounded-full flex items-center justify-center mb-4">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 2"/></svg>
+          </div>
+          <h3 class="font-display font-bold text-lg text-forest-700">Cash on Delivery</h3>
+          <p class="text-gray-600 text-sm mt-2">Pay only after you receive your order.</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl text-center shadow-md card-hover">
+          <div class="w-14 h-14 mx-auto bg-maroon-700 text-gold-400 rounded-full flex items-center justify-center mb-4">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 01-9 8.4 8.5 8.5 0 01-7.6-4.5L3 21l1.6-1.4A8.4 8.4 0 1121 11.5z"/></svg>
+          </div>
+          <h3 class="font-display font-bold text-lg text-forest-700">24/7 Support</h3>
+          <p class="text-gray-600 text-sm mt-2">Reach us anytime on Facebook or phone.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= TESTIMONIALS ======= -->
+  <section class="py-16 sm:py-20 bg-maroon-700 text-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 text-center">
+      <p class="text-gold-400 tracking-[0.3em] text-xs uppercase">Happy Customers</p>
+      <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold mt-2">What People Say</h2>
+      <div class="gold-divider"></div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
+        <div class="bg-maroon-800 p-6 rounded-2xl border border-gold-500/30">
+          <div class="text-gold-400 text-xl mb-2">★★★★★</div>
+          <p class="italic text-cream/90 text-sm">"The ceramic vase is even more beautiful than the picture! Quality product."</p>
+          <p class="mt-4 font-semibold text-gold-400 text-sm">— Rumana A., Dhanmondi</p>
+        </div>
+        <div class="bg-maroon-800 p-6 rounded-2xl border border-gold-500/30">
+          <div class="text-gold-400 text-xl mb-2">★★★★★</div>
+          <p class="italic text-cream/90 text-sm">"Fast delivery and very helpful seller. Ordered through Facebook, got it in 2 days."</p>
+          <p class="mt-4 font-semibold text-gold-400 text-sm">— Sadia K., Uttara</p>
+        </div>
+        <div class="bg-maroon-800 p-6 rounded-2xl border border-gold-500/30">
+          <div class="text-gold-400 text-xl mb-2">★★★★★</div>
+          <p class="italic text-cream/90 text-sm">"My living room looks like a magazine now. Will order again for sure!"</p>
+          <p class="mt-4 font-semibold text-gold-400 text-sm">— Tanvir H., Chittagong</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= CONTACT / CTA ======= -->
+  <section id="contact" class="py-16 sm:py-20 bg-cream">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+      <p class="text-maroon-700 tracking-[0.3em] text-xs uppercase">Get In Touch</p>
+      <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold text-forest-700 mt-2">Ready to Decorate Your Home?</h2>
+      <div class="gold-divider"></div>
+      <p class="text-gray-700 mt-3 mb-8 text-sm sm:text-base">Message us on Facebook or call us — we reply quickly!</p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+        <a href="tel:+8801XXXXXXXXX" class="bg-white p-5 rounded-xl shadow-md card-hover block">
+          <div class="text-maroon-700 text-2xl mb-1">📞</div>
+          <div class="font-semibold text-forest-700">Call</div>
+          <div class="text-sm text-gray-600">+880 1XXX-XXXXXX</div>
+        </a>
+        <a href="https://facebook.com/tasnuvahomedecor" target="_blank" class="bg-white p-5 rounded-xl shadow-md card-hover block">
+          <div class="text-maroon-700 text-2xl mb-1">📘</div>
+          <div class="font-semibold text-forest-700">Facebook</div>
+          <div class="text-sm text-gray-600">@tasnuvahomedecor</div>
+        </a>
+        <a href="mailto:hello@tasnuvadecor.com" class="bg-white p-5 rounded-xl shadow-md card-hover block">
+          <div class="text-maroon-700 text-2xl mb-1">✉️</div>
+          <div class="font-semibold text-forest-700">Email</div>
+          <div class="text-sm text-gray-600">hello@tasnuvadecor.com</div>
+        </a>
+      </div>
+
+      <a href="product.html" class="btn-gold inline-block px-10 py-4 rounded-full text-base">Browse & Order Now</a>
+    </div>
+  </section>
+
+  <!-- ======= FOOTER ======= -->
+  <footer class="bg-forest-700 text-cream/80 py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div>
+        <div class="flex items-center gap-2 mb-3">
+          <svg width="36" height="36" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="lgf" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0%" stop-color="#F5D77A"/>
+                <stop offset="100%" stop-color="#B68725"/>
+              </linearGradient>
+            </defs>
+            <circle cx="32" cy="32" r="30" fill="#560B0B" stroke="url(#lgf)" stroke-width="2"/>
+            <path d="M24 16 L40 16 L40 22 Q40 26 36 28 Q42 34 42 42 Q42 50 32 50 Q22 50 22 42 Q22 34 28 28 Q24 26 24 22 Z" fill="url(#lgf)"/>
+            <circle cx="32" cy="10" r="2" fill="#F5D77A"/>
+          </svg>
+          <div>
+            <div class="font-display text-lg font-bold text-cream">Tasnuva</div>
+            <div class="text-[10px] tracking-[0.25em] text-gold-400 uppercase">Home Decor</div>
+          </div>
+        </div>
+        <p class="text-sm">Beautiful vases, candles and showpieces to make your home glow with elegance.</p>
+      </div>
+      <div>
+        <h4 class="font-display text-gold-400 mb-3 text-lg">Quick Links</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="#home" class="hover:text-gold-400">Home</a></li>
+          <li><a href="#products" class="hover:text-gold-400">Products</a></li>
+          <li><a href="#about" class="hover:text-gold-400">About</a></li>
+          <li><a href="#contact" class="hover:text-gold-400">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-display text-gold-400 mb-3 text-lg">Follow Us</h4>
+        <p class="text-sm mb-3">Stay updated with our latest collection.</p>
+        <div class="flex gap-3">
+          <a href="#" class="w-10 h-10 bg-maroon-700 rounded-full flex items-center justify-center hover:bg-gold-500 hover:text-maroon-800 transition font-bold" aria-label="Facebook">f</a>
+          <a href="#" class="w-10 h-10 bg-maroon-700 rounded-full flex items-center justify-center hover:bg-gold-500 hover:text-maroon-800 transition" aria-label="Instagram">@</a>
+          <a href="#" class="w-10 h-10 bg-maroon-700 rounded-full flex items-center justify-center hover:bg-gold-500 hover:text-maroon-800 transition" aria-label="WhatsApp">w</a>
+        </div>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 mt-8 pt-6 border-t border-cream/20 text-center text-xs">
+      © 2026 Tasnuva Home Decor. All rights reserved.
+    </div>
+  </footer>
+
+  <script>
+    const burger = document.getElementById('burger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    burger.addEventListener('click', () => mobileMenu.classList.toggle('active'));
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('active')));
+  </script>
+</body>
+</html>
